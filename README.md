@@ -35,48 +35,53 @@ OneTrainer is a one-stop solution for all your Diffusion training needs.
 
 > [!IMPORTANT]
 > Installing OneTrainer requires Python >=3.10 and <3.13.
-> You can download Python at https://www.python.org/downloads/windows/.
-> Then follow the below steps.
 
-#### Automatic installation
+OneTrainer uses [`uv`](https://github.com/astral-sh/uv) for installation and dependency management.
 
-1. Clone the repository `git clone https://github.com/Nerogar/OneTrainer.git`
-2. Run:
-    - Windows: Double click or execute `install.bat`
-    - Linux and Mac: Execute `install.sh`
+1.  **Install `uv`**:
+    Follow the official instructions to install `uv` on your system.
 
-    #### Manual installation
+2.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/Nerogar/OneTrainer.git
+    cd OneTrainer
+    ```
 
-    1. Clone the repository `git clone https://github.com/Nerogar/OneTrainer.git`
-    2. Navigate into the cloned directory `cd OneTrainer`
-    3. Set up a virtual environment `python -m venv venv`
-    4. Activate the new venv:
-        - Windows: `venv/scripts/activate`
-        - Linux and Mac: Depends on your shell, activate the venv accordingly
-    5. Install the requirements `pip install -r requirements.txt`
+3.  **Create a virtual environment and install dependencies**:
+    -   For **NVIDIA GPUs (CUDA)**:
+        ```bash
+        uv venv
+        uv pip install -e .[cuda] --extra-index-url https://download.pytorch.org/whl/cu128
+        ```
+    -   For **AMD GPUs (ROCm)**:
+        ```bash
+        uv venv
+        uv pip install -e .[rocm] --extra-index-url https://download.pytorch.org/whl/rocm6.3
+        ```
+    -   For **CPU-only**:
+        ```bash
+        uv venv
+        uv pip install -e .
+        ```
 
-> [!Tip]
-> Some Linux distributions are missing required packages for instance: On Ubuntu you must install `libGL`:
->
+> [!NOTE]
+> On Linux, you may need to install additional system packages like `libGL` and `tkinter`.
+> For example, on Ubuntu:
 > ```bash
 > sudo apt-get update
-> sudo apt-get install libgl1
+> sudo apt-get install libgl1 python3-tk
 > ```
->
-> Additionally it's been reported Alpine, Arch and Xubuntuu Linux may be missing `tkinter`. Install it via `apk add py3-tk` for Alpine and `sudo pacman -S tk` for Arch.
 
 ## Updating
 
-#### Automatic update
+To update OneTrainer, pull the latest changes from the repository and sync your environment:
 
--   Run `update.bat` or `update.sh`
+```bash
+git pull
+uv pip sync pyproject.toml --all-extras
+```
 
-#### Manual update
-
-1. Cd to folder containing the repo `cd OneTrainer`
-2. Pull changes `git pull`
-3. Activate the venv `venv/scripts/activate`
-4. Re-install all requirements `pip install -r requirements.txt --force-reinstall`
+## Usage
 
 ## Usage
 
@@ -137,18 +142,20 @@ requests for new or improved functionality. You can find more information about 
 Before you start looking at the code, I recommend reading about the project structure [here](docs/ProjectStructure.md).
 For in depth discussions, you should consider joining the [Discord](https://discord.gg/KwgcQd5scF) server.
 
-You also **NEED** to **install the required developer dependencies** for your current user and enable the Git commit hooks, via the following commands (works on all platforms; Windows, Linux and Mac):
+You also **NEED** to **install the required developer dependencies** and enable the Git commit hooks.
 
-> [!IMPORTANT]
-> Be sure to run those commands _without activating your venv or Conda environment_, since [pre-commit](https://pre-commit.com/) is supposed to be installed outside any environment.
+1.  **Install `pre-commit`**:
+    Follow the official instructions to install `pre-commit` on your system. It should be installed outside of any virtual environment.
 
-```sh
-cd OneTrainer
-pip install -r requirements-dev.txt
-pre-commit install
-```
+2.  **Set up the development environment**:
+    ```bash
+    cd OneTrainer
+    uv venv
+    uv pip install -e .[dev]
+    pre-commit install
+    ```
 
-Now all of your commits will automatically be verified for common errors and code style issues, so that code reviewers can focus on the architecture of your changes without wasting time on style/formatting issues, thus greatly improving the chances that your pull request will be accepted quickly and effortlessly.
+Now all of your commits will automatically be verified for common errors and code style issues. This helps code reviewers focus on the architecture of your changes, improving the chances that your pull request will be accepted quickly.
 
 ## Related Projects
 

@@ -1,5 +1,68 @@
 [project]
+name = "onetrainer"
+version = "0.1.0"
+description = "A versatile training script for diffusion models."
 requires-python = ">=3.10"
+dependencies = [
+    "numpy==2.2.6",
+    "opencv-python==4.11.0.86",
+    "pillow==11.2.1",
+    "imagesize==1.4.1",
+    "tqdm==4.67.1",
+    "PyYAML==6.0.2",
+    "huggingface-hub==0.34.4",
+    "scipy==1.15.3",
+    "matplotlib==3.10.3",
+    "av==14.4.0",
+    "yt-dlp",
+    "scenedetect==0.6.6",
+    "accelerate==1.7.0",
+    "safetensors==0.5.3",
+    "tensorboard==2.19.0",
+    "pytorch-lightning==2.5.1.post0",
+    "diffusers @ git+https://github.com/huggingface/diffusers.git@9b721db",
+    "transformers==4.52.4",
+    "sentencepiece==0.2.0",
+    "omegaconf==2.3.0",
+    "invisible-watermark==0.2.0",
+    "omi_model_standards @ git+https://github.com/Open-Model-Initiative/OMI-Model-Standards.git@f14b1da",
+    "pooch==1.8.2",
+    "open-clip-torch==2.32.0",
+    "mgds @ git+https://github.com/Nerogar/mgds.git@50a2394",
+    "dadaptation==3.2",
+    "lion-pytorch==0.2.3",
+    "prodigyopt==1.1.2",
+    "schedulefree==1.4.1",
+    "pytorch_optimizer==3.6.0",
+    "prodigy-plus-schedule-free==2.0.0",
+    "adv_optm==1.0.3",
+    "scalene==1.5.51",
+    "customtkinter==5.2.2",
+    "runpod==1.7.10",
+    "fabric==3.2.2",
+    "psutil==7.0.0",
+    "requests==2.32.3",
+    "deepdiff==8.5.0",
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "onnxruntime==1.22.1",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "torch==2.7.1+cu128",
+    "torchvision==0.22.1+cu128",
+    "onnxruntime-gpu==1.22.0",
+    "nvidia-nccl-cu12==2.26.2; sys_platform == 'linux'",
+    "bitsandbytes==0.46.0",
+]
+rocm = [
+    "torch==2.7.1+rocm6.3",
+    "torchvision==0.22.1+rocm6.3",
+]
+dev = [
+    "pre-commit>=4.0.1",
+]
 
 [tool.ruff]
 extend-exclude = [
